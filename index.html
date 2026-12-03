@@ -311,7 +311,9 @@ footer{display:flex;justify-content:space-between;gap:12px;margin-top:clamp(80px
    file: name in media/ without extension (needs .mp4 and .jpg). shape: "tall" (9:16) or "wide" (16:9). */
 const FEATURED = [
   {file:"tone-commercial", title:"Tone <i>Commercial</i>", kind:"Cinematic ad", shape:"wide"},
+  {file:"foodpanda-camouflage", title:"foodpanda <i>Camouflage</i>", kind:"Comedy ad", shape:"wide"},
   {file:"caveman", title:"Stone Age <i>Protein</i>", kind:"Social content", shape:"wide"},
+  {file:"moshar-machine", title:"Moshar <i>Machine</i>", kind:"Product ad", shape:"wide"},
   {file:"guardians", title:"<i>Guardians</i>", kind:"Cinematic trailer", shape:"wide"},
   {file:"tone-runner", title:"Tone <i>Runner</i>", kind:"Product ad", shape:"wide"},
   {file:"tone-headphones", title:"Tone <i>Headphones</i>", kind:"Product ad", shape:"tall"},
@@ -321,6 +323,8 @@ const FEATURED = [
 const CATEGORIES = [
   {name:"Product <i>ads</i>", items:[
     {file:"tone-commercial", title:"Tone <i>Commercial</i>", kind:"Cinematic ad", shape:"wide"},
+    {file:"foodpanda-camouflage", title:"foodpanda <i>Camouflage</i>", kind:"Comedy ad", shape:"wide"},
+    {file:"moshar-machine", title:"Moshar <i>Machine</i>", kind:"Product ad", shape:"wide"},
     {file:"tone-runner", title:"Tone <i>Runner</i>", kind:"Product ad", shape:"wide"},
     {file:"tone-headphones", title:"Tone <i>Headphones</i>", kind:"Product ad", shape:"tall"},
     {file:"spendwise", title:"<i>Spend</i>wise", kind:"Product ad", shape:"wide"},
@@ -359,7 +363,7 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 (function(){
   const hero=$(".hero"),stage=$("#stage"),screen=$("#screen"),vid=$("#heroFilm"),credit=$("#credit"),ttl=$("#cutT"),knd=$("#cutK"),type=$(".hero-type"),shade=$("#shade"),nameEl=$(".name"),title=$(".title");
   /* every film in the montage, cut by cut: [frames at 24fps, film] */
-  const CUTS={"wide":[[24,"tone-commercial"],[24,"tone-runner"],[24,"fire-fight"],[24,"guardians"],[24,"aura-serum"],[24,"caveman"],[24,"transformation"],[24,"spendwise"],[19,"tone-headphones"],[24,"piano-worlds"],[24,"what-if-internet"],[24,"aura-ugc"],[24,"aurafarming"],[24,"tone-commercial"],[24,"aurafarming-teaser"],[24,"guardians"],[24,"what-if-grow"],[24,"guardians"]],"tall":[[24,"fire-fight"],[24,"tone-runner"],[24,"transformation"],[24,"spendwise"],[24,"what-if-internet"],[24,"caveman"],[19,"tone-headphones"],[24,"aura-ugc"],[24,"aura-serum"],[24,"guardians"],[24,"aurafarming"],[24,"tone-commercial"],[24,"aurafarming-teaser"],[24,"piano-worlds"],[24,"what-if-grow"],[24,"transformation"]]};
+  const CUTS={"wide":[[24,"tone-commercial"],[24,"foodpanda-camouflage"],[24,"tone-runner"],[24,"fire-fight"],[24,"guardians"],[24,"moshar-machine"],[24,"aura-serum"],[24,"caveman"],[24,"transformation"],[24,"spendwise"],[19,"tone-headphones"],[24,"piano-worlds"],[24,"what-if-internet"],[24,"aura-ugc"],[24,"aurafarming"],[24,"tone-commercial"],[24,"aurafarming-teaser"],[24,"guardians"],[24,"what-if-grow"],[24,"guardians"]],"tall":[[24,"fire-fight"],[24,"tone-runner"],[24,"foodpanda-camouflage"],[24,"transformation"],[24,"spendwise"],[24,"what-if-internet"],[24,"moshar-machine"],[24,"caveman"],[19,"tone-headphones"],[24,"aura-ugc"],[24,"aura-serum"],[24,"guardians"],[24,"aurafarming"],[24,"tone-commercial"],[24,"aurafarming-teaser"],[24,"piano-worlds"],[24,"what-if-grow"],[24,"transformation"]]};
   const INFO={};CATEGORIES.forEach(c=>c.items.forEach(f=>{INFO[f.file]=f}));
   const plain=s=>s.replace(/<[^>]+>/g,"");
   let mode="",list=[],starts=[],total=1,cur=-1,vis=true;
